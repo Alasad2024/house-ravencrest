@@ -21,6 +21,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.media.Schema;
 public interface PlayerRepository extends JpaRepository<Player,Long>{
  // Serialize ledger writes and account closure until commit, including transfers.
- @Query(value="select 1 from pg_advisory_xact_lock(42017)",nativeQuery=true) int lockWrites();
+ @org.springframework.data.jpa.repository.Query(value="select 1 from pg_advisory_xact_lock(42017)",nativeQuery=true) int lockWrites();
  Optional<Player> findByIdAndClosedFalse(Long id); List<Player> findByClosedFalseOrderById();
  }

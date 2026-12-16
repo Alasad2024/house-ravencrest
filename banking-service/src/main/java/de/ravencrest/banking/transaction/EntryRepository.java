@@ -21,12 +21,12 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.media.Schema;
 public interface EntryRepository extends JpaRepository<Entry,Long>{
  // Serialize ledger writes and account closure until commit, including transfers.
- @Query(value="select 1 from pg_advisory_xact_lock(42017)",nativeQuery=true) int lockWrites();
+ @org.springframework.data.jpa.repository.Query(value="select 1 from pg_advisory_xact_lock(42017)",nativeQuery=true) int lockWrites();
  
 List<Entry> findByUserIdOrderById(Long id);
 List<Entry> findByPartyOrderById(String party);
 List<Entry> findByRoundKeyOrderByAmount(UUID key);
-@Query("select coalesce(sum(e.amount),0) from Entry e where e.userId = ?1")
+@org.springframework.data.jpa.repository.Query("select coalesce(sum(e.amount),0) from Entry e where e.userId = ?1")
 BigDecimal total(Long userId);
 
  }
