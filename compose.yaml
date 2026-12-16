@@ -1,0 +1,78 @@
+name: house-ravencrest
+services:
+
+  banking-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: banking
+      POSTGRES_USER: banking
+      POSTGRES_PASSWORD: "${BANKING_PASSWORD:-demo-banking-local}"
+    volumes:
+      - banking-data:/var/lib/postgresql/data
+    networks: [banking]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "banking", "-d", "banking"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  banking-service:
+    build: ./banking-service
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [banking, api]
+    environment:
+      DB_URL: jdbc:postgresql://banking-db:5432/banking
+      DB_USER: banking
+      DB_PASSWORD: "${BANKING_PASSWORD:-demo-banking-local}"
+      BANK_URL: http://127.0.0.1:8080
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/v3/api-docs"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    depends_on:
+      banking-db:
+        condition: service_healthy
+
+  game-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: game
+      POSTGRES_USER: game
+      POSTGRES_PASSWORD: "${GAME_PASSWORD:-demo-game-local}"
+    volumes:
+      - game-data:/var/lib/postgresql/data
+    networks: [game]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "game", "-d", "game"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  game-service:
+    build: ./game-service
+    ports: ["127.0.0.1:8081:8081"]
+    networks: [game, api]
+    environment:
+      DB_URL: jdbc:postgresql://game-db:5432/game
+      DB_USER: game
+      DB_PASSWORD: "${GAME_PASSWORD:-demo-game-local}"
+      BANK_URL: http://banking-service:8080
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/v3/api-docs"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    depends_on:
+      game-db:
+        condition: service_healthy
+      banking-service:
+        condition: service_healthy
+
+networks:
+  banking:
+  game:
+  api:
+volumes:
+  banking-data:
+  game-data:
