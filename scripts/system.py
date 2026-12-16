@@ -114,6 +114,23 @@ def main():
                                              [201, 400]), range(6)))
     assert results.count(400) == 5
     assert b(f'/user/{second}/balance')['currentBalance'] == 20
+    # Verify both result paths whenever observed. Exact stops are tested in RoundTest.
+    second_user = f'/user/{second}'
+    b(url, 'POST', deposit, 201)
+    outcomes = set()
+    for _ in range(32):
+        before = b(second_user + '/balance')['currentBalance']
+        row = g('/play', 'POST', {'userId': second, 'stake': 1})
+        won = row['reels'].count('1') >= 2
+        expected = Decimal('1.99') if won else 0
+        assert row['payout'] == expected and row['netProfit'] == expected - 1
+        assert b(second_user + '/balance')['currentBalance'] == before + expected - 1
+        outcomes.add(row['result'])
+    print('32 balances checked, observed', sorted(outcomes))
+    slot_rows = b('/transactions/party/slots')
+    protected = next(x for x in slot_rows if x['userId'] == second)
+    b('/transaction/' + str(protected['transactionId']), 'DELETE', expected=400)
+    assert g('/stats' + second_user)['rounds'] == 32
     print('22 operations OK, 4 concurrent replays, 6 competing debits OK')
 
 
