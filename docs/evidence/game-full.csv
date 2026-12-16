@@ -1,0 +1,16 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+game-service,de.ravencrest.game.controller,GameController.Chances,0,24,0,0,0,1,0,1,0,1
+game-service,de.ravencrest.game.controller,GameController.Bet,0,9,0,0,0,1,0,1,0,1
+game-service,de.ravencrest.game.controller,GameController,0,97,0,0,0,13,0,10,0,10
+game-service,de.ravencrest.game.controller,GameController.Rules,0,18,0,0,0,1,0,1,0,1
+game-service,de.ravencrest.game.controller,GameController.Result,0,56,0,2,0,11,0,3,0,2
+game-service,de.ravencrest.game.service,Statistics,0,97,0,4,0,16,0,4,0,2
+game-service,de.ravencrest.game.service,HistoryService,0,48,0,4,0,13,0,7,0,5
+game-service,de.ravencrest.game.service,PlayService,0,104,1,11,0,18,1,9,0,4
+game-service,de.ravencrest.game.client,HttpBank.Payment,0,15,0,0,0,1,0,1,0,1
+game-service,de.ravencrest.game.client,HttpBank,0,113,2,20,0,25,2,12,0,3
+game-service,de.ravencrest.game.client,HttpBank.Balance,0,9,0,0,0,1,0,1,0,1
+game-service,de.ravencrest.game.client,HttpBank.Receipt,0,15,0,0,0,1,0,1,0,1
+game-service,de.ravencrest.game.model,Round,0,136,0,24,0,33,0,28,0,16
+game-service,de.ravencrest.game,Errors,0,51,0,6,0,12,0,8,0,5
+game-service,de.ravencrest.game,Application,9,29,0,0,2,7,2,3,2,3

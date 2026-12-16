@@ -1,0 +1,608 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8081",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/casino/slots/api/play": {
+      "post": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Eine Runde spielen, bei Wiederholung dieselbe UUID im Header verwenden",
+        "operationId": "play",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Bet"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Eingabe oder Guthaben ungültig",
+            "content": {}
+          },
+          "404": {
+            "description": "Datensatz fehlt",
+            "content": {}
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Bank nicht erreichbar"
+          }
+        }
+      }
+    },
+    "/casino/slots/api/stats": {
+      "get": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Alle sichtbaren Runden aus Spielersicht",
+        "operationId": "stats",
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Statistics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/casino/slots/api/stats/user/{user_id}": {
+      "get": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Statistik eines aktiven Spielers",
+        "operationId": "statsFor",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Datensatz fehlt",
+            "content": {}
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Statistics"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Bank nicht erreichbar"
+          }
+        }
+      }
+    },
+    "/casino/slots/api/info/rules": {
+      "get": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Spielregeln und Risiko",
+        "operationId": "rules",
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rules"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/casino/slots/api/info/chances": {
+      "get": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Wahrscheinlichkeiten und Quoten als Dezimalzahlen",
+        "operationId": "chances",
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Chances"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/casino/slots/api/games": {
+      "get": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Alle sichtbaren Runden",
+        "operationId": "all",
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Result"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/casino/slots/api/games/user/{user_id}": {
+      "get": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Sichtbare Runden einer ID",
+        "operationId": "user",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Result"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/casino/slots/api/game/{game_id}": {
+      "get": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Runde lesen",
+        "operationId": "get",
+        "parameters": [
+          {
+            "name": "game_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Datensatz fehlt",
+            "content": {}
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "game-controller"
+        ],
+        "summary": "Runde aus Historie und Statistik entfernen, Saldo bleibt",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "game_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Datensatz fehlt",
+            "content": {}
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Bet": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1
+          },
+          "stake": {
+            "type": "number",
+            "example": 10
+          }
+        },
+        "required": [
+          "stake",
+          "userId"
+        ]
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "gameId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stake": {
+            "type": "number"
+          },
+          "multiplier": {
+            "type": "number"
+          },
+          "payout": {
+            "type": "number"
+          },
+          "reels": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "netProfit": {
+            "type": "number"
+          },
+          "requestKey": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "Statistics": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "players": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rounds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "wins": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "losses": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "winSum": {
+            "type": "number"
+          },
+          "lossSum": {
+            "type": "number"
+          },
+          "netProfit": {
+            "type": "number"
+          },
+          "perspective": {
+            "type": "string"
+          }
+        }
+      },
+      "Rules": {
+        "type": "object",
+        "properties": {
+          "symbols": {
+            "type": "string"
+          },
+          "win": {
+            "type": "string"
+          },
+          "stake": {
+            "type": "string"
+          },
+          "payout": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string"
+          }
+        }
+      },
+      "Chances": {
+        "type": "object",
+        "properties": {
+          "winProbability": {
+            "type": "number"
+          },
+          "lossProbability": {
+            "type": "number"
+          },
+          "winMultiplier": {
+            "type": "number"
+          },
+          "lossMultiplier": {
+            "type": "number"
+          },
+          "returnToPlayer": {
+            "type": "number"
+          },
+          "houseEdge": {
+            "type": "number"
+          },
+          "expectedNetPerUnit": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

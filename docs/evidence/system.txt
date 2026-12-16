@@ -1,0 +1,5 @@
+Swagger OK 13
+Swagger OK 9
+32 balances checked, observed ['LOSS', 'WIN']
+22 operations OK, 4 concurrent replays, 6 competing debits OK
+Bank offline: 503, history intact
