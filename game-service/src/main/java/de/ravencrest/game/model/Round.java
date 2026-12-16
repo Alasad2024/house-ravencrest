@@ -31,9 +31,7 @@ private boolean settled;
 private boolean hidden;
 protected Round(){}
 public Round(Long userId,BigDecimal stake,int stop,UUID key){
-if(userId==null||userId<=0||stake==null||stake.signum()<=0||stake.compareTo(BigDecimal.valueOf(1000000))>0||stake.stripTrailingZeros().scale()>0||stop<0||stop>7||key==null)
-throw new IllegalArgumentException("Positive ID, ganzer Einsatz von 1 bis 1000000 und gültiger Stopp erforderlich");
-this.userId=userId;this.stake=stake.setScale(2);this.stop=stop;this.requestKey=key;
+validate(userId,stake);if(stop<0||stop>7||key==null)throw new IllegalArgumentException("Ungültiger Stopp oder Schlüssel");this.userId=userId;this.stake=stake.setScale(2);this.stop=stop;this.requestKey=key;
 }
 public Long id(){return id;}
 public Long userId(){return userId;}
@@ -48,4 +46,5 @@ public boolean settled(){return settled;}
 public void settle(){settled=true;}
 public boolean hidden(){return hidden;}
 public void hide(){if(!settled)throw new IllegalStateException();hidden=true;}
-}
+public static void validate(Long userId,BigDecimal stake){if(userId==null||userId<=0||stake==null||stake.signum()<=0||stake.compareTo(BigDecimal.valueOf(1000000))>0||stake.stripTrailingZeros().scale()>0)throw new IllegalArgumentException("Positive ID, ganzer Einsatz von 1 bis 1000000 und gültiger Stopp erforderlich");
+}}
