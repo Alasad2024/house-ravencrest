@@ -1,12 +1,7 @@
 ﻿
 # House Ravencrest – Virtual Casino
 
-**HTW Berlin**
-
-- Modul: B42 – Softwareengineering und Softwarearchitekturen
-- Semester: Wintersemester 2026/27
-- Dozent: Herr Korobov
-- Projekt: House Ravencrest
+Academic software engineering project focused on microservice architectures, software quality and automated testing.
 
 ## 1. Projektbeschreibung
 
