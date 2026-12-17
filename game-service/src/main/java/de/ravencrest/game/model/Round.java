@@ -12,93 +12,102 @@ import java.util.UUID;
 @Entity
 @Table(name = "rounds")
 public class Round {
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  private Long id;
 
-  private Long userId;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-  @Column(precision = 20, scale = 2)
-  private BigDecimal stake;
+    private Long userId;
 
-  private int stop;
-  private UUID requestKey;
-  private boolean settled;
-  private boolean hidden;
+    @Column(precision = 20, scale = 2)
+    private BigDecimal stake;
 
-  protected Round() {}
+    private int stop;
+    private UUID requestKey;
+    private boolean settled;
+    private boolean hidden;
 
-  public Round(Long userId, BigDecimal stake, int stop, UUID key) {
-    validate(userId, stake);
-    if (stop < 0 || stop > 7 || key == null)
-      throw new IllegalArgumentException("Ungültiger Stopp oder Schlüssel");
-    this.userId = userId;
-    this.stake = stake.setScale(2);
-    this.stop = stop;
-    this.requestKey = key;
-  }
+    protected Round() {
+    }
 
-  public Long id() {
-    return id;
-  }
+    public Round(Long userId, BigDecimal stake, int stop, UUID key) {
+        validate(userId, stake);
 
-  public Long userId() {
-    return userId;
-  }
+        if (stop < 0 || stop > 7 || key == null)
+            throw new IllegalArgumentException(
+                    "Ungültiger Stopp oder Schlüssel");
 
-  public UUID key() {
-    return requestKey;
-  }
+        this.userId = userId;
+        this.stake = stake.setScale(2);
+        this.stop = stop;
+        this.requestKey = key;
+    }
 
-  public BigDecimal stake() {
-    return stake;
-  }
+    public Long id() {
+        return id;
+    }
 
-  public boolean won() {
-    return Integer.bitCount(stop) >= 2;
-  }
+    public Long userId() {
+        return userId;
+    }
 
-  public String reels() {
-    return Integer.toBinaryString(8 + stop).substring(1);
-  }
+    public UUID key() {
+        return requestKey;
+    }
 
-  public BigDecimal multiplier() {
-    return won() ? new BigDecimal("1.99") : BigDecimal.ZERO;
-  }
+    public BigDecimal stake() {
+        return stake;
+    }
 
-  public BigDecimal payout() {
-    return stake.multiply(multiplier()).setScale(2);
-  }
+    public boolean won() {
+        return Integer.bitCount(stop) >= 2;
+    }
 
-  public BigDecimal profit() {
-    return payout().subtract(stake);
-  }
+    public String reels() {
+        return Integer.toBinaryString(8 + stop).substring(1);
+    }
 
-  public boolean settled() {
-    return settled;
-  }
+    public BigDecimal multiplier() {
+        return won()
+                ? SlotRules.WIN_MULTIPLIER
+                : BigDecimal.ZERO;
+    }
 
-  public void settle() {
-    settled = true;
-  }
+    public BigDecimal payout() {
+        return stake.multiply(multiplier()).setScale(2);
+    }
 
-  public boolean hidden() {
-    return hidden;
-  }
+    public BigDecimal profit() {
+        return payout().subtract(stake);
+    }
 
-  public void hide() {
-    if (!settled) throw new IllegalStateException();
-    hidden = true;
-  }
+    public boolean settled() {
+        return settled;
+    }
 
-  public static void validate(Long userId, BigDecimal stake) {
-    if (userId == null
-        || userId <= 0
-        || stake == null
-        || stake.signum() <= 0
-        || stake.compareTo(BigDecimal.valueOf(1000000)) > 0
-        || stake.stripTrailingZeros().scale() > 0)
-      throw new IllegalArgumentException(
-          "Positive ID, ganzer Einsatz von 1 bis 1000000 und gültiger Stopp erforderlich");
-  }
+    public void settle() {
+        settled = true;
+    }
+
+    public boolean hidden() {
+        return hidden;
+    }
+
+    public void hide() {
+        if (!settled)
+            throw new IllegalStateException();
+
+        hidden = true;
+    }
+
+    public static void validate(Long userId, BigDecimal stake) {
+        if (userId == null
+                || userId <= 0
+                || stake == null
+                || stake.signum() <= 0
+                || stake.compareTo(SlotRules.MAX_STAKE) > 0
+                || stake.stripTrailingZeros().scale() > 0)
+            throw new IllegalArgumentException(
+                    "Positive ID, ganzer Einsatz von 1 bis 1000000 und gültiger Stopp erforderlich");
+    }
 }

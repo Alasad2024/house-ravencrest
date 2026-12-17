@@ -1,6 +1,7 @@
 package de.ravencrest.game.controller;
 
 import de.ravencrest.game.model.Round;
+import de.ravencrest.game.model.SlotRules;
 import de.ravencrest.game.service.HistoryService;
 import de.ravencrest.game.service.PlayService;
 import de.ravencrest.game.service.Statistics;
@@ -136,9 +137,14 @@ public class GameController {
     return new Rules(
         "Drei unabhängige Walzen mit je 0 oder 1, gleich wahrscheinlich",
         "Mindestens zwei Einsen",
-        "1 bis 1000000 ganze Spielgeldeinheiten, höchstens das Guthaben",
-        "Gewinn 1,99 × Einsatz inklusive Einsatz, sonst 0",
-        "Im Mittel gehen 0,5 % des Einsatzes verloren.");
+        "1 bis " + SlotRules.MAX_STAKE.toPlainString()
+            + " ganze Spielgeldeinheiten, höchstens das Guthaben",
+        "Gewinn " + SlotRules.WIN_MULTIPLIER.toPlainString().replace('.', ',')
+            + " × Einsatz inklusive Einsatz, sonst 0",
+        "Im Mittel gehen "
+            + SlotRules.HOUSE_EDGE.movePointRight(2).stripTrailingZeros()
+                .toPlainString().replace('.', ',')
+            + " % des Einsatzes verloren.");
   }
 
   @Operation(summary = "Wahrscheinlichkeiten und Quoten als Dezimalzahlen")
@@ -146,13 +152,14 @@ public class GameController {
   @GetMapping("/info/chances")
   public Chances chances() {
     return new Chances(
-        new BigDecimal("0.5"),
-        new BigDecimal("0.5"),
-        new BigDecimal("1.99"),
+        SlotRules.WIN_PROBABILITY.stripTrailingZeros(),
+        BigDecimal.ONE.subtract(SlotRules.WIN_PROBABILITY).stripTrailingZeros(),
+        SlotRules.WIN_MULTIPLIER,
         BigDecimal.ZERO,
-        new BigDecimal("0.995"),
-        new BigDecimal("0.005"),
-        new BigDecimal("-0.005"));
+        SlotRules.WIN_PROBABILITY.multiply(SlotRules.WIN_MULTIPLIER)
+            .stripTrailingZeros(),
+        SlotRules.HOUSE_EDGE,
+        SlotRules.HOUSE_EDGE.negate());
   }
 
   @Operation(summary = "Alle sichtbaren Runden aus Spielersicht")

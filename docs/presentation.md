@@ -1,4 +1,4 @@
-# Vorschlag für zehn Minuten
+﻿# Präsentationskonzept – House Ravencrest
 
 |Zeit|Wer|Inhalt und sichtbarer Nachweis|
 |---|---|---|
@@ -9,12 +9,12 @@
 |4–5|3|Alle acht Walzenstellungen und die Rechnung für Einsatz 10 zeigen. Auflösung der Eingangsfrage mit der Grafik.|
 |5–7|2 und 4|Live-Demo unten. Ergebnis, Nettowert und Saldo am Bildschirm gegeneinander prüfen.|
 |7–8|3|RoundTest und PlayServiceTest öffnen. Zufall ersetzen, alle Stopps prüfen und den Timeout erklären.|
-|8–9|5|Testbericht, SOLID-Beispiele, Git-Zweige und automatisierte Prüfungen zeigen. Nur tatsächlich ausgeführte Teamarbeit nennen.|
+|8–9|5|190 bestandene Tests, 100 % Zweigabdeckung, SOLID-Beispiele, SlotRules und tatsächliche Git-Beiträge zeigen. Nur tatsächlich ausgeführte Teamarbeit nennen.|
 |9–10|5|Risiko zweier Datenbanken und offene Abweichungen erklären. Schluss mit dem erwarteten Verlust von 0,05 je 10 Einsatz.|
 
 ## Live-Demo
 
-Vorher auf einem Testsystem beide Swagger-Seiten öffnen. Den Docker-Lauf vor dem Vortrag tatsächlich prüfen. Als Ausweichmaterial API-Beispiele und Testprotokoll bereithalten und als gespeicherte Ergebnisse kennzeichnen.
+Vorher auf einem Testsystem beide Swagger-Seiten öffnen. Der lokale Docker-Lauf wurde erfolgreich geprüft. Vor dem Vortrag den Start aus dem vorgesehenen Präsentationsstand wiederholen. Als Ausweichmaterial API-Beispiele und Testprotokoll bereithalten und als gespeicherte Ergebnisse kennzeichnen.
 
 1. Per POST user Ada anlegen, erzeugte ID aufschreiben.
 2. 100 buchen, Saldo zeigen. Bei vorher bestehenden Konten unbedingt die neue ID wählen.
@@ -39,6 +39,24 @@ Vorher auf einem Testsystem beide Swagger-Seiten öffnen. Den Docker-Lauf vor de
 |Was passiert bei Ausfall?|Vor der Ziehung kann 503 entstehen. Nach einer unklaren Buchung denselben Schlüssel wiederholen. Ohne Schlüssel ist eine manuelle Prüfung nötig.|
 |Wie entsteht der Hausvorteil?|Vier von acht Stopps zahlen 1,99 aus. 0,5 × 1,99 = 0,995. Es fehlen 0,005 pro Einheit.|
 |Wie testen Sie Zufall?|Alle acht Zahlen direkt an Round übergeben. Im Service liefert ein Mock gezielt 0 oder 7.|
-|Wie lief die Teamarbeit?|Für die Referenz gab es nur lokale Arbeitszweige. In der echten Präsentation die tatsächlich erfolgten Pull Requests und Reviews zeigen.|
+|Wie lief die Teamarbeit?|Die tatsächlichen Aufgaben, Commits, Pull Requests und Reviews der Gruppenmitglieder erläutern. Noch nicht erfolgte Zusammenarbeit nicht als abgeschlossen darstellen.|
 |Was schützt das Konto?|Eine Sperre und die erneute Deckungsprüfung in derselben Banktransaktion. Ein eindeutiger Schlüssel verhindert doppelte Spielbuchungen.|
 |Was würden Sie verbessern?|Offene Runden automatisch abgleichen, Abrechnungspartner absichern und Last bei langen Buchungslisten reduzieren.|
+
+## Aktuelle Qualitätsnachweise
+
+|Nachweis|Ergebnis|
+|---|---|
+|Automatisierte Tests|190 von 190 bestanden|
+|Zweigabdeckung|100 % in beiden Microservices|
+|Docker-Container|4 von 4 healthy|
+|REST-Endpunkte|22 manuell geprüft|
+|Gewinnwahrscheinlichkeit|50 %|
+|Hausvorteil|0,5 %|
+|Simulation|1.000.000 Spielrunden|
+
+Die Rollenverteilung und der Zeitplan sind Vorschläge.
+Eine gemeinsame Präsentationsprobe steht noch aus.
+
+100 % Zweigabdeckung bedeutet nicht automatisch
+vollständige Pfadabdeckung oder Fehlerfreiheit.

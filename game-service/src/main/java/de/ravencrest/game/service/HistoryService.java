@@ -8,33 +8,34 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class HistoryService {
-  private final RoundRepository repo;
-  private final Bank bank;
 
-  public HistoryService(RoundRepository repo, Bank bank) {
-    this.repo = repo;
-    this.bank = bank;
-  }
+    private final RoundRepository repo;
+    private final BankReader bank;
 
-  public Round get(Long id) {
-    return repo.findByIdAndSettledTrueAndHiddenFalse(id).orElseThrow();
-  }
+    public HistoryService(RoundRepository repo, BankReader bank) {
+        this.repo = repo;
+        this.bank = bank;
+    }
 
-  public List<Round> games(Long user) {
-    return user == null
-        ? repo.findBySettledTrueAndHiddenFalseOrderById()
-        : repo.findByUserIdAndSettledTrueAndHiddenFalseOrderById(user);
-  }
+    public Round get(Long id) {
+        return repo.findByIdAndSettledTrueAndHiddenFalse(id).orElseThrow();
+    }
 
-  public Statistics stats(Long user) {
-    if (user != null) bank.balance(user);
-    return Statistics.from(user, games(user));
-  }
+    public List<Round> games(Long user) {
+        return user == null
+                ? repo.findBySettledTrueAndHiddenFalseOrderById()
+                : repo.findByUserIdAndSettledTrueAndHiddenFalseOrderById(user);
+    }
 
-  @Transactional
-  public Round delete(Long id) {
-    var round = get(id);
-    round.hide();
-    return round;
-  }
+    public Statistics stats(Long user) {
+        if (user != null) bank.balance(user);
+        return Statistics.from(user, games(user));
+    }
+
+    @Transactional
+    public Round delete(Long id) {
+        var round = get(id);
+        round.hide();
+        return round;
+    }
 }

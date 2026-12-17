@@ -1,0 +1,60 @@
+name: house-ravencrest-tests
+
+services:
+
+  banking-test-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: banking_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test-local
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "test", "-d", "banking_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  game-test-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: game_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test-local
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "test", "-d", "game_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  tests:
+    image: maven:3.9.9-eclipse-temurin-21
+    working_dir: /workspace
+    volumes:
+      - ./banking-service:/workspace/banking-service
+      - ./game-service:/workspace/game-service
+    environment:
+      DB_USER: test
+      DB_PASSWORD: test-local
+    depends_on:
+      banking-test-db:
+        condition: service_healthy
+      game-test-db:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        result=0
+
+        echo "=== Banking-Service Tests ==="
+        DB_URL=jdbc:postgresql://banking-test-db:5432/banking_test \
+        mvn -B -ntp -f banking-service/pom.xml clean verify -DexcludedGroups=none || result=1
+
+        echo "=== Game-Service Tests ==="
+        DB_URL=jdbc:postgresql://game-test-db:5432/game_test \
+        mvn -B -ntp -f game-service/pom.xml clean verify -DexcludedGroups=none || result=1
+
+        exit "$$result"

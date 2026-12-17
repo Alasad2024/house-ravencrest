@@ -1,59 +1,86 @@
 package de.ravencrest.banking.transaction;
 
-
-
-
-
-
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.*;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.*;
 
+import java.util.Arrays;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.provider.*;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 class UserCheckTest {
 
-  RestClient.Builder builder = RestClient.builder().baseUrl("http://bank");
-  org.springframework.test.web.client.MockRestServiceServer server =
-      org.springframework.test.web.client.MockRestServiceServer.bindTo(builder).build();
-  UserCheck api = new UserCheck(builder.build());
+    RestClient.Builder builder =
+            RestClient.builder().baseUrl("http://bank");
 
-  @Test
-  void validResponse() {
-    server
-        .expect(
-            org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo(
-                "http://bank/user/1"))
-        .andRespond(
-            org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess(
-                "{\"userId\":1}", org.springframework.http.MediaType.APPLICATION_JSON));
-    api.require(1L);
-    server.verify();
-  }
+    MockRestServiceServer server =
+            MockRestServiceServer.bindTo(builder).build();
 
-  @Test
-  void invalidResponse() {
-    server
-        .expect(
-            org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo(
-                "http://bank/user/1"))
-        .andRespond(
-            org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess(
-                "{\"userId\":2}", org.springframework.http.MediaType.APPLICATION_JSON));
-    assertThrows(RestClientException.class, () -> api.require(1L));
-  }
+    UserCheck api = new UserCheck(builder.build());
 
-  @Test
-  void emptyResponse() {
-    server
-        .expect(
-            org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo(
-                "http://bank/user/1"))
-        .andRespond(
-            org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess(
-                "", org.springframework.http.MediaType.APPLICATION_JSON));
-    assertThrows(RestClientException.class, () -> api.require(1L));
-  }
+    @Test
+    void validResponse() {
+        server.expect(requestTo("http://bank/user/1"))
+                .andRespond(withSuccess(
+                        "{\"userId\":1}",
+                        MediaType.APPLICATION_JSON));
+
+        api.require(1L);
+        server.verify();
+    }
+
+    @Test
+    void invalidResponse() {
+        server.expect(requestTo("http://bank/user/1"))
+                .andRespond(withSuccess(
+                        "{\"userId\":2}",
+                        MediaType.APPLICATION_JSON));
+
+        assertThrows(RestClientException.class,
+                () -> api.require(1L));
+
+        server.verify();
+    }
+
+    @Test
+    void emptyResponse() {
+        server.expect(requestTo("http://bank/user/1"))
+                .andRespond(withSuccess(
+                        "",
+                        MediaType.APPLICATION_JSON));
+
+        assertThrows(RestClientException.class,
+                () -> api.require(1L));
+
+        server.verify();
+    }
+
+    @Test
+    void rejectsInvalidUserIds() {
+        for (Long id : Arrays.asList(
+                null, 0L, -1L, Long.MIN_VALUE)) {
+
+            assertThrows(IllegalArgumentException.class,
+                    () -> api.require(id));
+        }
+
+        server.verify();
+    }
+
+    @Test
+    void acceptsMaximumUserId() {
+        long id = Long.MAX_VALUE;
+
+        server.expect(requestTo("http://bank/user/" + id))
+                .andRespond(withSuccess(
+                        "{\"userId\":" + id + "}",
+                        MediaType.APPLICATION_JSON));
+
+        assertDoesNotThrow(() -> api.require(id));
+
+        server.verify();
+    }
 }

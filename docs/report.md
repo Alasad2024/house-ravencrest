@@ -1,30 +1,112 @@
-# Abschlussbericht · House Ravencrest · 16.12.2026
+﻿# Projektbericht – House Ravencrest
 
-**Ergebnis.** Eine eigenständige Referenz mit zwei ausführbaren Spring-Boot-Projekten, PostgreSQL-Schemata, 13 Bank- und neun Spieloperationen, REST-Kommunikation, OpenAPI, Tests, Containerkonfiguration, Git-Verlauf und Lernunterlagen. Kein Zugriff auf das Gruppenrepository. Kein Upload zu GitHub, keine Einladung und keine Abgabe. Beide Dienste liefen lokal außerhalb von Docker. Die 22 Operationen, die HTML-Seiten und die API-Beschreibungen wurden per HTTP geprüft. Die Swagger-Bedienung im Browser bleibt manuell zu erproben.
+Stand: 17.12.2026
 
-[Prüfergebnisse](testing.md) · [Anforderungsmatrix](requirements.md) · [Windows-Start](../README.md) · [Aufgaben und Übergabe](../CONTRIBUTING.md)
+## 1. Projektübersicht
 
-## Einschätzung anhand der PDF
+House Ravencrest ist ein virtuelles Casino mit zwei
+Spring-Boot-Microservices und getrennten PostgreSQL-Datenbanken.
 
-|Kriterium|Max.|Nachweis|Schwäche und nächste Prüfung|Einschätzung|
-|---|---:|---|---|---|
-|SOLID|30|Bank-Vertrag, getrennte Handler, austauschbare Zufallsquelle, solid.md|Wiederholte Quote und Regeltexte können auseinanderlaufen. Gemeinsamen Vertragscheck ergänzen.|Gut begründet, Review offen|
-|Funktionen|30|22 Operationen, Salden, Paralleltest, Statistik und Acht-Fälle-Beweis|Abweichungen bei geschützten Buchungen und Feldname klären. Fehler zwischen Commits real nachstellen.|Im geprüften Umfang stark|
-|Architektur|15|Zwei Stile, HTTP-Selbstaufrufe, getrennte Daten, Diagramme|Globale Schreibsperre, lange Listen und synchronisierte Spielaufrufe begrenzen Skalierung.|Für lokale Demo plausibel|
-|Unit-Testing|15|62 isolierte Fälle, drei zusätzliche Datenbankfälle, Abdeckungsberichte|TDD nur teilweise belegt. Eingebettete Records ohne separate Testdateien. Keine vollständige Pfadabdeckung.|Hohe gemessene Abdeckung mit offenen Pfaden|
-|Lauffähigkeit|10|Zwei erfolgreiche Maven-Builds und PostgreSQL-Systemlauf, Compose 2.39.4 erkennt vier Dienste|Docker-Engine fehlte. Frischen Containerlauf vor Abgabe zwingend nachholen.|Teilnachweis|
-|Präsentation|10|Drehbuch, Fragen, Live-Demo|Keine echte Teamprobe oder Präsentation erfolgt.|Vorbereitet|
-|Summe der aufgeführten Maxima|110|S. 10–11|Umrechnung nicht angegeben.|Keine Notenprognose|
+Der Banking-Service verwendet die Vertical Slice Architecture.
+Der Game-Service verwendet die Layered Architecture.
 
-## Vorläufige Entscheidungen und Rückfragen
+Die Kommunikation erfolgt über REST-Schnittstellen.
 
-1. Die vorliegende Datei heißt Belegbeschreibung(2).pdf. Alle elf Seiten waren lesbar. Keine frühere Spielwahl im zugänglichen Material gefunden. Die Referenz verwendet binäre Slots. Ist die Beschränkung auf ganze Einsätze 1 bis 1.000.000 zulässig?
-2. Soll das einzelne Feld firstNamee aus S. 3 exakt übernommen werden? Durchgehend firstName ist hier die Annahme. Basisadressen verwenden normale Schrägstriche.
-3. Startsaldo 0, Partner bank und slots, keine Überziehung. Dürfen Spielbuchungen geschützt sein und manuelle Änderungen ohne Deckung 400 liefern? Sind optionale Abrechnungsfelder am Buchungsendpunkt erwünscht?
-4. Ist logisches Löschen mit erhaltener Buchungshistorie richtig? Sollen globale Statistiken wie hier nur sichtbare Runden und daran beteiligte Spieler zählen?
-5. Reichen gemeinsame Tests der eingebetteten Views und indirekte Tests des Bank-Interfaces? Sind weitere Nachweise für TDD, Zweige, Rollen und KI-Nutzung erforderlich?
-6. Frist einschließlich Uhrzeit, Betreuerkennung, Präsentationsdauer, drei Zwischenstände und Bewertung der 110 Punkte bestätigen lassen.
+Das Projekt verwendet ausschließlich virtuelles Spielgeld.
 
-## Freigabe
+## 2. Aktueller Projektstand
 
-Noch offen sind der reine Docker-Lauf, die echte Zusammenarbeit, Abgleich mit vorhandenem Teamcode, Autoren, Reviews, externe CI, Betreuerzugang und Abgabestand. Das Zeitfenster bis 13.02.2027 ist vorläufig. Der Plan setzt eine interne Prüfung am 10.02. an. Vor Verwendung als Gruppenleistung muss jedes Mitglied seine eigene Arbeit und die Regeln für KI-Unterstützung klären.
+|Bereich|Ergebnis|
+|---|---|
+|Microservices|2|
+|PostgreSQL-Datenbanken|2|
+|Funktionsfähige Anwendungscontainer|4 von 4|
+|Banking-Endpunkte|13|
+|Game-Endpunkte|9|
+|Manuell geprüfte Endpunkte|22 von 22|
+|Automatisierte Tests|190 von 190 bestanden|
+|Banking-Tests|74|
+|Game-Tests|116|
+|Fehlgeschlagene Tests|0|
+|Zweigabdeckung Banking|100 %|
+|Zweigabdeckung Game|100 %|
+|Gewinnwahrscheinlichkeit|50 %|
+|Hausvorteil|0,5 %|
+|Auszahlungsquote|99,5 %|
+|Simulierte Spielrunden|1.000.000|
+
+## 3. Technische Verbesserungen
+
+- Erfolgreicher Docker-Build beider Microservices
+- Erfolgreicher Start aller vier Anwendungscontainer
+- Korrektur der internen REST-Basisadressen
+- Erweiterung der automatisierten Tests von 65 auf 190
+- Ergänzung von Grenzwert- und Fehlerfalltests
+- Separate Docker-Testumgebung
+- Vollständige gemessene Zweigabdeckung
+- Zentralisierung numerischer Spielregeln in SlotRules
+- Aktualisierung der technischen Dokumentation
+
+## 4. Bewertung anhand der Belegkriterien
+
+|Kriterium|Maximale Punkte|Vorhandener Nachweis|Offene Prüfung|
+|---|---:|---|---|
+|SOLID|30|Getrennte Verantwortlichkeiten, Schnittstellen, Dependency Injection und zentrale Spielregeln|Abschließendes fachliches Review|
+|Funktionen|30|22 Endpunkte, Spielabrechnung, Statistik und mathematischer Nachweis|Einzelne fachliche Auslegungen abstimmen|
+|Architektur|15|Vertical Slice Architecture, Layered Architecture, getrennte Datenbanken und REST|Abschließende Bewertung der Architektur|
+|Unit-Testing|15|190 bestandene Tests und 100 % Zweigabdeckung|Durchgängiges TDD und vollständige Pfadabdeckung nicht nachgewiesen|
+|Lauffähigkeit|10|Erfolgreicher Docker-Build und vier gesunde Container|Wiederholung aus frischem Repository-Klon|
+|Präsentation|10|Präsentationskonzept und Live-Demo vorbereitet|Gemeinsame Probe und tatsächliche Präsentation|
+|Gesamt|110|Technische Nachweise vorhanden|Keine verbindliche Notenprognose|
+
+## 5. Bekannte technische Einschränkungen
+
+- Keine vollständige Pfadabdeckung nachgewiesen.
+- Durchgängiges TDD nicht vollständig nachgewiesen.
+- Keine automatische Wiederherstellung aller offenen Spielrunden.
+- Keine umfassenden Lasttests.
+- Keine gemeinsame atomare Transaktion über beide Datenbanken.
+- Keine Authentifizierung oder Rechteverwaltung.
+- Vollständiger HTTP-Systemtest nach den letzten Änderungen
+  noch nicht erneut ausgeführt.
+
+## 6. Fachliche Rückfragen
+
+Folgende Entscheidungen sind abschließend abzustimmen:
+
+1. Beschränkung auf ganze Spieleinsätze zwischen 1 und 1.000.000.
+2. Einheitliche Verwendung des Feldnamens firstName.
+3. Schutz automatisch erzeugter Spielbuchungen.
+4. Logisches Löschen von Benutzern und Spielrunden.
+5. Statistische Auswertung ausschließlich sichtbarer Spielrunden.
+6. Testklassenzuordnung für Interfaces und eingebettete Typen.
+
+## 7. Dokumentation
+
+- [Projektbeschreibung und Startanleitung](../README.md)
+- [Anforderungsmatrix](requirements.md)
+- [Architektur](architecture.md)
+- [Designprinzipien](solid.md)
+- [API-Handbuch](api.md)
+- [Testdokumentation](testing.md)
+- [Mathematischer Nachweis](mathematics.md)
+- [Präsentationskonzept](presentation.md)
+- [Lernpfad](lernen.md)
+- [Zusammenarbeit](../CONTRIBUTING.md)
+
+## 8. Freigabestatus
+
+Der aktuelle Projektstand wurde lokal gebaut,
+ausgeführt und getestet.
+
+Die Veröffentlichung im privaten GitHub-Repository,
+die Abstimmung mit der Gruppe, die Dokumentation
+der tatsächlichen Beiträge und die endgültige
+Abgabefreigabe stehen noch aus.
+
+Die Herkunft übernommener Bestandteile und erforderliche
+Nachweise sind entsprechend den Hochschulvorgaben
+wahrheitsgemäß zu dokumentieren.
+
+Eine endgültige Gruppenabgabe wird erst nach
+gemeinsamer Prüfung und Freigabe erstellt.

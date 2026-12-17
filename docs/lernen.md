@@ -1,4 +1,4 @@
-# Hussams Lernpfad
+﻿# Gemeinsamer Lernpfad – House Ravencrest
 
 Arbeite pro Abschnitt nur die Aufgabe am Ende durch. Die Lösung steht direkt darunter. Öffne in Visual Studio Code (VS Code, dem Code-Editor) den entpackten Projektordner. Mit Strg+P findest du jede Datei über ihren Namen.
 
@@ -46,7 +46,7 @@ BigDecimal stellt Dezimalbeträge exakt dar. Long ist eine große ganze Zahl fü
 
 In game-service/src/main/java/de/ravencrest/game liegt controller für den Eingang, service für Abläufe, model für die Spielregeln, client für die Verbindung zur Bank und repository für die Speicherung. GameController.play übergibt an PlayService.play. Bank ist ein Interface, also eine Liste zugesicherter Methoden. HttpBank führt sie über HTTP aus. IntSupplier liefert eine ganze Zahl. Spring übergibt diese Bausteine von außen. Das nennt man DI (Dependency Injection).
 
-Round speichert den Stopp. 5 schreibt sich im Zweiersystem als 101, denn 4 + 0 + 1 = 5. Integer.bitCount zählt die Einsen. Zwei reichen aus. RoundRepository speichert erst das Ergebnis, später die Bestätigung. settled bedeutet abgerechnet. hidden bedeutet ausgeblendet. HistoryService liest sichtbare Runden. Statistics.from summiert sie. Errors übersetzt bekannte Fehler in HTTP-Antworten.
+SlotRules enthält die zentralen numerischen Spielregeln. Round verwendet diese Werte und speichert den Stopp. 5 schreibt sich im Zweiersystem als 101, denn 4 + 0 + 1 = 5. Integer.bitCount zählt die Einsen. Zwei reichen aus. RoundRepository speichert erst das Ergebnis, später die Bestätigung. settled bedeutet abgerechnet. hidden bedeutet ausgeblendet. HistoryService liest sichtbare Runden. Statistics.from summiert sie. Errors übersetzt bekannte Fehler in HTTP-Antworten.
 
 **Aufgabe.** Berechne den Endsaldo für Stopp 5 bei Einsatz 10 aus 100.
 
@@ -67,3 +67,54 @@ Git speichert Änderungen lokal. Ein Commit ist ein gespeicherter Stand. Ein Bra
 **Aufgabe.** Öffne in VS Code ein Terminal, also ein Fenster für Befehle, und tippe `docker compose ps`.
 
 **Kontrolle.** Bei Startproblemen zuerst den betroffenen Dienst mit `docker compose logs --tail 80 game-service` prüfen. Bei 400 Eingaben und Guthaben prüfen. Bei 404 die erzeugte Kennnummer vergleichen. Bei 503 die Bank prüfen und nur mit demselben vorher gesetzten Schlüssel wiederholen. Findet Windows Docker nicht, Docker Desktop starten und das Terminal neu öffnen. Ist ein Port besetzt, den dort laufenden eigenen Dienst identifizieren und geordnet beenden. Bei geänderten Datenbankpasswörtern bleiben alte Volumes unverändert. Keine Daten zur Fehlersuche ungeprüft löschen.
+
+## 8. Wie führen wir alle automatisierten Tests aus?
+
+Die Datei compose.tests.yml erstellt eine separate
+Testumgebung mit zwei temporären PostgreSQL-Datenbanken
+und einem Maven-Testcontainer.
+
+Im Hauptordner ausführen:
+
+```powershell
+docker compose -f compose.tests.yml up --abort-on-container-exit --exit-code-from tests
+```
+
+Erwartetes Ergebnis:
+
+- Banking-Service: 74 erfolgreiche Tests
+- Game-Service: 116 erfolgreiche Tests
+- Insgesamt: 190 erfolgreiche Tests
+- Exit-Code: 0
+
+Exit-Code 0 bedeutet, dass die Testausführung
+erfolgreich abgeschlossen wurde.
+
+Anschließend die Testumgebung entfernen:
+
+```powershell
+docker compose -f compose.tests.yml down
+```
+
+Die regulären Casino-Datenbanken bleiben unverändert.
+
+## 9. Wo befinden sich die mathematischen Spielregeln?
+
+Die Datei SlotRules.java befindet sich unter:
+
+game-service/src/main/java/de/ravencrest/game/model/
+
+Sie enthält:
+
+- WIN_MULTIPLIER: 1,99
+- WIN_PROBABILITY: 0,50
+- HOUSE_EDGE: 0,005
+- MAX_STAKE: 1.000.000
+
+Round verwendet die Konstanten für die Spielberechnung.
+GameController verwendet sie für die Informationsendpunkte.
+
+SlotRulesTest überprüft die Werte und ihre mathematische
+Übereinstimmung mit der tatsächlichen Gewinnregel.
+
+Weitere Informationen: [testing.md](testing.md).

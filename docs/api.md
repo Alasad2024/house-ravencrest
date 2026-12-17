@@ -1,4 +1,4 @@
-# API-Handbuch
+﻿# API-Handbuch – House Ravencrest
 
 Bank (1–13) unter `http://localhost:8080/casino/bank/api`, Spiel (14–22) unter `http://localhost:8081/casino/slots/api`. Die Beispiele sind unabhängige Beispielzustände. Beim Ausprobieren erzeugte IDs einsetzen. Zahlen im JSON verwenden den Dezimalpunkt. GET und DELETE brauchen keinen Body. Für POST und PUT gilt Content-Type application/json.
 
@@ -443,3 +443,25 @@ Antwort 200
   "perspective": "PLAYER"
 }
 ```
+
+## Aktueller Prüfstand
+
+Stand: 17.12.2026
+
+Alle 22 REST-Endpunkte wurden manuell über Swagger geprüft.
+
+- Banking-Service: 13 Endpunkte
+- Game-Service: 9 Endpunkte
+- Swagger Banking: http://localhost:8080/swagger-ui/index.html
+- Swagger Game: http://localhost:8081/swagger-ui/index.html
+
+Nach der Zentralisierung der numerischen Spielregeln
+wurden die Endpunkte /info/rules und /info/chances
+erneut erfolgreich mit HTTP 200 geprüft.
+
+Die Schnittstellen und ihre Antwortformate blieben unverändert.
+
+Ein vollständiger erneuter manueller Durchlauf aller
+22 Endpunkte nach den letzten Änderungen steht noch aus.
+
+Weitere Prüfergebnisse: [testing.md](testing.md).

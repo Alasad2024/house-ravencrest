@@ -1,6 +1,6 @@
-# Zusammenarbeit und Übergabe
+﻿# Zusammenarbeit und Übergabe
 
-Dieses Referenzprojekt wurde lokal mit Git durch Codex erstellt. Die Historie zeigt aufeinanderfolgende Arbeitszweige. Es gab keine fünf parallelen Entwickler, externen Reviews oder Einladungen. Die vorgeschlagenen Termine sind Planungswerte.
+Dieses Dokument beschreibt die vorgesehene Zusammenarbeit und Übergabe des aktuellen Projektstands. Die vorhandene Historie dokumentiert lokale Entwicklungsstände. Tatsächliche Gruppenbeiträge, externe Reviews und Einladungen sind separat nachzuweisen. Die vorgeschlagenen Termine sind Planungswerte.
 
 ## Einmalige Übernahme
 
@@ -43,7 +43,7 @@ git commit -m "test: cover balance limits"
 git push -u origin test/balance-limits
 ```
 
-Nur tatsächlich bearbeitete Dateien aufnehmen. Auf GitHub einen Pull Request (Änderungsvorschlag) gegen main öffnen und die Vorlage ausfüllen. Eine zweite Person prüft Code, Fehlerpfade und Testbelege. Bei Konflikten auf dem eigenen Zweig `git fetch origin`, dann `git merge origin/main`. Konfliktstellen gemeinsam auflösen, erneut testen, geänderte Dateien einzeln aufnehmen und den Merge abschließen. Nach Freigabe über GitHub zusammenführen. main gegen erzwungene Pushes und Löschung schützen. Wenn der Tarif es zulässt, Pull Request, eine Zustimmung und den erfolgreichen Job verify verlangen. GitHub Actions führt auf Push und Pull Request Builds, Standardtests, Docker und Systemtest aus. Die separaten Datenbanktests stehen im Testhandbuch.
+Nur tatsächlich bearbeitete Dateien aufnehmen. Auf GitHub einen Pull Request (Änderungsvorschlag) gegen main öffnen und die Vorlage ausfüllen. Eine zweite Person prüft Code, Fehlerpfade und Testbelege. Bei Konflikten auf dem eigenen Zweig `git fetch origin`, dann `git merge origin/main`. Konfliktstellen gemeinsam auflösen, erneut testen, geänderte Dateien einzeln aufnehmen und den Merge abschließen. Nach Freigabe über GitHub zusammenführen. main gegen erzwungene Pushes und Löschung schützen. Wenn der Tarif es zulässt, Pull Request, eine Zustimmung und den erfolgreichen Job verify verlangen. Der vorgesehene GitHub-Actions-Workflow umfasst Builds, Standardtests, Docker und Systemtests. Seine erfolgreiche Ausführung auf GitHub muss nach dem Upload überprüft werden. Die vollständige Testsuite einschließlich Datenbanktests kann über compose.tests.yml ausgeführt werden. Die Anleitung befindet sich in docs/testing.md.
 
 ## Vorschlag für fünf Personen
 
@@ -88,3 +88,30 @@ Ein Issue ist fertig, wenn Akzeptanzbeispiel und Fehlerfall geprüft sind, zust�
 - [ ] Keine echten Daten, Geheimnisse oder lokalen Buildprodukte im Repository. Lizenz gemeinsam entscheiden. Creative Commons ist laut PDF optional. Für Dokumentation kommt etwa CC BY 4.0 zur Prüfung infrage.
 - [ ] Alle vorgesehenen Änderungen vor Frist in main. Mit `git fetch origin`, `git rev-parse origin/main` und GitHub die letzte gültige Revision kontrollieren.
 - [ ] Optional nach Teamfreigabe `git tag -a beleg-ws26-27 origin/main -m "Geprüfter Belegstand"` und `git push origin beleg-ws26-27`. Maßgeblich bleibt der letzte gültige Commit auf main vor Frist.
+
+## Aktueller technischer Übergabestand
+
+Stand: 17.12.2026
+
+- [x] Banking-Service lokal geprüft
+- [x] Game-Service lokal geprüft
+- [x] Alle vier Anwendungscontainer gestartet
+- [x] Alle 22 REST-Endpunkte manuell geprüft
+- [x] 190 automatisierte Tests erfolgreich ausgeführt
+- [x] 100 % gemessene Zweigabdeckung
+- [x] Separate Docker-Testumgebung geprüft
+- [x] Mathematischer Nachweis erstellt
+- [x] Simulation mit einer Million Spielrunden durchgeführt
+- [ ] Privates GitHub-Repository eingerichtet
+- [ ] Gruppenmitglieder eingeladen
+- [ ] Projekt aus frischem GitHub-Klon geprüft
+- [ ] Tatsächliche Autoren und Beiträge dokumentiert
+- [ ] Gemeinsames Code-Review durchgeführt
+- [ ] Präsentationsprobe durchgeführt
+- [ ] Endgültige Abgabefreigabe erteilt
+
+Die vorhandenen technischen Nachweise ersetzen nicht
+die erforderliche tatsächliche Gruppenarbeit.
+
+Die Übernahme in ein bestehendes Gruppenrepository
+erfolgt ausschließlich nach gemeinsamer Abstimmung.
